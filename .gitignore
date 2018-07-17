@@ -32,4 +32,4 @@ dist
 .idea
 
 # VSCode ignores
-.vscode
+config.bat
