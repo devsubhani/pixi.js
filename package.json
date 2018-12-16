@@ -20,7 +20,7 @@
   "scripts": {
     "clean": "rimraf dist lib && mkdirp dist && mkdir lib",
     "prestart": "npm run clean",
-    "start": "parallelshell \"npm run watch\" \"npm run watch:lint\" \"npm run watch:lib\"",
+    "start": "node init && parallelshell \"npm run watch\" \"npm run watch:lint\" \"npm run watch:lib\"",
     "watch": "npm run dist -- --watch",
     "watch:lib": "npm run lib -- --watch",
     "watch:lint": "watch \"eslint scripts src test || exit 0\" src",
@@ -34,7 +34,7 @@
     "lint": "eslint scripts src test --max-warnings 0",
     "lintfix": "npm run lint --fix",
     "prebuild": "npm run lint",
-    "build": "npm run dist",
+    "build": "node init && npm run dist",
     "predist": "rimraf dist/**",
     "dist": "pixify -d dist -n PIXI -o pixi -t babelify",
     "prelib": "rimraf lib/**",
